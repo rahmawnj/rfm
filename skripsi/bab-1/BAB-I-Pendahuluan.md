@@ -64,19 +64,15 @@ Tujuan yang ingin dicapai dalam penelitian ini adalah sebagai berikut:
 
 ## 1.5 Manfaat Penelitian
 
-Penelitian ini diharapkan dapat memberikan manfaat sebagai berikut:
+Manfaat yang diharapkan dari pelaksanaan penelitian ini terdiri atas manfaat teoritis dan manfaat praktis sebagai berikut:
 
-### 1.5.1 Manfaat bagi Bidang Ilmu Pengetahuan dan Teknologi
+### 1.5.1 Manfaat Teoritis
 
-Penelitian ini diharapkan dapat menambah referensi ilmiah mengenai penerapan data mining, khususnya penggunaan metode RFM untuk membentuk karakteristik pelanggan dan algoritma K-Means untuk melakukan segmentasi pelanggan e-commerce. Selain itu, penelitian ini dapat menjadi bahan acuan bagi penelitian selanjutnya yang membahas analisis perilaku pelanggan menggunakan pendekatan clustering.
+Penelitian ini diharapkan dapat memberikan kontribusi dalam pengembangan ilmu pengetahuan, khususnya pada bidang data mining dan analisis perilaku pelanggan. Penelitian ini dapat menambah referensi mengenai penerapan metode RFM untuk membentuk karakteristik pelanggan serta algoritma K-Means untuk melakukan segmentasi pelanggan e-commerce dengan menggunakan tahapan CRISP-DM. Selain itu, hasil dan tahapan penelitian ini diharapkan dapat menjadi bahan rujukan bagi penelitian selanjutnya yang membahas segmentasi pelanggan, baik dengan menggunakan dataset, variabel, algoritma clustering, maupun metode evaluasi yang berbeda.
 
-### 1.5.2 Manfaat bagi Industri atau Pelaku Usaha
+### 1.5.2 Manfaat Praktis
 
-Hasil segmentasi diharapkan dapat memberikan informasi mengenai kelompok pelanggan berdasarkan pola transaksi. Informasi tersebut dapat digunakan sebagai bahan pertimbangan bagi pelaku usaha dalam menyusun strategi pemasaran, menentukan prioritas program loyalitas, merancang promosi yang lebih terarah, serta mengidentifikasi kelompok pelanggan yang memerlukan pendekatan retensi atau aktivasi kembali.
-
-### 1.5.3 Manfaat bagi Masyarakat dan Peneliti Selanjutnya
-
-Penelitian ini diharapkan dapat memberikan gambaran mengenai pemanfaatan data transaksi untuk menghasilkan informasi yang lebih terstruktur tentang perilaku pelanggan. Bagi peneliti selanjutnya, penelitian ini dapat menjadi referensi dalam mengembangkan analisis segmentasi dengan menggunakan dataset, variabel, metode clustering, atau teknik evaluasi yang berbeda.
+Secara praktis, hasil penelitian ini diharapkan dapat memberikan informasi kepada pelaku usaha e-commerce mengenai pengelompokan pelanggan berdasarkan pola transaksi yang tercermin dalam variabel Recency, Frequency, dan Monetary. Informasi tersebut dapat dimanfaatkan sebagai bahan pertimbangan dalam menyusun strategi pemasaran yang lebih terarah, menentukan prioritas program loyalitas, merancang promosi, serta mengidentifikasi kelompok pelanggan yang perlu mendapatkan pendekatan retensi atau aktivasi kembali. Dengan demikian, hasil segmentasi dapat membantu pelaku usaha memahami karakteristik pelanggan sebagai salah satu dasar dalam pengambilan keputusan bisnis.
 
 ## 1.6 Metode Penelitian
 
