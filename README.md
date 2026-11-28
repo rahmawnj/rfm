@@ -48,14 +48,16 @@ Seluruh implementasi Python berada di `logic/`:
 
 ## Dataset
 
-Implementasi saat ini menggunakan Brazilian E-Commerce Public Dataset by Olist.
+Dataset penelitian yang digunakan adalah **Electronic Sales Data (September 2023 - September 2024)** dari Kaggle.
 
-Unduh dataset dari [Kaggle - Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), lalu letakkan file berikut di `logic/data/raw/`:
-- `olist_orders_dataset.csv`
-- `olist_customers_dataset.csv`
-- `olist_order_payments_dataset.csv`
+- **Sumber:** [Kaggle - Electronic Sales Sep2023-Sep2024](https://www.kaggle.com/datasets/cameronseamons/electronic-sales-sep2023-sep2024)
+- **Nama file:** `Electronic_sales_Sep2023-Sep2024.csv`
+- **Periode data:** September 2023 sampai September 2024.
+- **Cakupan:** catatan transaksi penjualan elektronik beserta informasi pelanggan dan perilaku pembelian.
 
-Dataset mentah tidak disimpan di repository.
+Dataset ini memuat atribut yang dapat digunakan untuk analisis perilaku pelanggan, antara lain `Customer ID`, `Purchase Date`, `Quantity`, `Unit Price`, `Total Price`, `Product Type`, dan `Order Status`. Pemilihan atribut dan aturan transaksi yang digunakan untuk menghitung RFM akan ditetapkan pada tahap persiapan data.
+
+Unduh file CSV dari sumber Kaggle tersebut, lalu letakkan di `logic/data/raw/`. Dataset mentah tidak disimpan di repository.
 
 ## Menjalankan program
 
