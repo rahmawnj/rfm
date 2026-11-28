@@ -6,13 +6,13 @@ venv/
 .env
 .pytest_cache/
 
-# Dataset files
-data/raw/*
-!data/raw/.gitkeep
+# Raw datasets
+logic/data/raw/*
+!logic/data/raw/.gitkeep
 
 # Generated experiment outputs
-outputs/*
-!outputs/.gitkeep
+logic/outputs/*
+!logic/outputs/.gitkeep
 
 # Editor / OS
 .vscode/

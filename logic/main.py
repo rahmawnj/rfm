@@ -9,12 +9,23 @@ from src.evaluation import evaluate_labels, save_pca_plot
 from src.preprocessing import build_rfm
 
 
+PROJECT_DIR = Path(__file__).resolve().parent
+
+
 def parse_args():
     parser = argparse.ArgumentParser(
         description="Compare K-Means and Hierarchical Clustering on Olist RFM data."
     )
-    parser.add_argument("--data-dir", default="data/raw", help="Directory containing Olist CSV files.")
-    parser.add_argument("--output-dir", default="outputs", help="Directory for generated results.")
+    parser.add_argument(
+        "--data-dir",
+        default=str(PROJECT_DIR / "data" / "raw"),
+        help="Directory containing Olist CSV files.",
+    )
+    parser.add_argument(
+        "--output-dir",
+        default=str(PROJECT_DIR / "outputs"),
+        help="Directory for generated results.",
+    )
     parser.add_argument("--clusters", type=int, default=4, help="Number of clusters for both algorithms.")
     parser.add_argument(
         "--sample-size",

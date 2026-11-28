@@ -1,35 +1,65 @@
-# Customer Segmentation with RFM: K-Means vs Hierarchical Clustering
+# Customer Segmentation with RFM
 
-A reproducible Python project for comparing K-Means and Agglomerative (Hierarchical) Clustering on the Brazilian E-Commerce Public Dataset by Olist.
+Repository untuk penelitian segmentasi pelanggan e-commerce menggunakan fitur Recency, Frequency, dan Monetary (RFM), dengan implementasi algoritma clustering Python.
 
-## Research objective
+## Struktur repository
 
-Compare both algorithms using the same customer-level RFM features and preprocessing pipeline. The initial experiment uses a configurable number of clusters (default: 4) so the comparison is controlled and easy to reproduce.
+```text
+rfm/
+├── skripsi/
+│   ├── bab-1/
+│   ├── bab-2/
+│   ├── bab-3/
+│   ├── bab-4/
+│   ├── bab-5/
+│   ├── jurnal/
+│   └── referensi/
+├── logic/
+│   ├── data/
+│   │   └── raw/
+│   ├── outputs/
+│   ├── src/
+│   │   ├── __init__.py
+│   │   ├── data_loader.py
+│   │   ├── preprocessing.py
+│   │   ├── clustering.py
+│   │   └── evaluation.py
+│   ├── main.py
+│   └── requirements.txt
+├── .gitignore
+└── README.md
+```
 
-## RFM definition
+## Folder skripsi
 
-- **Recency (R):** days between the analysis reference date and a customer's most recent delivered order. Lower is better.
-- **Frequency (F):** number of distinct delivered orders.
-- **Monetary (M):** total payment value of delivered orders in BRL.
+Simpan dokumen penelitian di folder `skripsi/`:
+- `bab-1/` sampai `bab-5/`: draft setiap bab skripsi.
+- `jurnal/`: artikel ilmiah yang menjadi bahan kajian.
+- `referensi/`: bahan pendukung penelitian dan daftar referensi.
 
-The analysis reference date is one day after the latest purchase timestamp in the dataset. Only delivered orders are included in the baseline RFM table. Payments are aggregated by order before joining to prevent duplicate order rows.
+## Folder logic
+
+Seluruh implementasi Python berada di `logic/`:
+- `data/raw/`: dataset mentah. File dataset diabaikan Git dan tidak ikut di-push.
+- `src/`: modul pemuatan data, pembentukan RFM, clustering, dan evaluasi.
+- `outputs/`: hasil eksperimen yang dihasilkan saat program dijalankan.
+- `main.py`: entry point pipeline.
+- `requirements.txt`: dependensi Python.
 
 ## Dataset
 
-Download the Olist dataset from Kaggle: [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
+Implementasi saat ini menggunakan Brazilian E-Commerce Public Dataset by Olist.
 
-Place these files in `data/raw/`:
-
+Unduh dataset dari [Kaggle - Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce), lalu letakkan file berikut di `logic/data/raw/`:
 - `olist_orders_dataset.csv`
-- `olist_order_items_dataset.csv` (not required by the baseline pipeline)
 - `olist_customers_dataset.csv`
 - `olist_order_payments_dataset.csv`
 
-Do not commit the raw dataset to Git.
+Dataset mentah tidak disimpan di repository.
 
-## Setup
+## Menjalankan program
 
-Python 3.10 or newer is recommended.
+Jalankan perintah dari root repository:
 
 ```bash
 python -m venv .venv
@@ -37,7 +67,7 @@ python -m venv .venv
 
 Windows:
 ```powershell
-.venv\Scripts\Activate.ps1
+.venv\\Scripts\\Activate.ps1
 ```
 
 macOS/Linux:
@@ -45,66 +75,40 @@ macOS/Linux:
 source .venv/bin/activate
 ```
 
-Install dependencies:
+Install dependensi:
 
 ```bash
-pip install -r requirements.txt
+pip install -r logic/requirements.txt
 ```
 
-## Run
-
-From the repository root:
+Jalankan pipeline:
 
 ```bash
-python main.py --data-dir data/raw --output-dir outputs --clusters 4 --sample-size 5000
+python logic/main.py
 ```
 
-Optional arguments:
+Contoh konfigurasi:
 
-- `--clusters`: number of clusters used by both algorithms (default: 4)
-- `--sample-size`: reproducible number of customers used by both algorithms (default: 5,000); use `0` for all customers
-- `--linkage`: hierarchical linkage method: `ward`, `complete`, `average`, or `single` (default: `ward`)
-
-## Outputs
-
-Agglomerative clustering can require quadratic memory/time as the number of customers grows. For that reason, the default experiment draws one reproducible sample of 5,000 customers and runs **both** algorithms on that exact same sample. The full RFM table is still saved. The segment and metric outputs describe the experiment sample, not every customer. You can change the sample size or use `--sample-size 0` only if your machine can handle it. Report the sample size and random seed in the thesis.
-
-The run creates:
-
-- `outputs/rfm_customers.csv`: customer-level RFM features
-- `outputs/customer_segments.csv`: RFM data with both algorithm labels
-- `outputs/metrics.csv`: internal clustering metrics and runtime
-- `outputs/kmeans_clusters.png` and `outputs/hierarchical_clusters.png`: PCA-based 2D visualizations
-
-## Evaluation
-
-The project reports:
-
-- **Silhouette Score:** higher is better; measures separation and cohesion.
-- **Davies-Bouldin Index:** lower is better; measures similarity between clusters.
-- **Calinski-Harabasz Score:** higher is better; compares between-cluster and within-cluster dispersion.
-- **Runtime:** elapsed fitting time in seconds.
-
-Metrics are calculated in the same standardized RFM feature space used for clustering. PCA is used only to visualize the results in two dimensions.
-
-## Project structure
-
-```
-rfm/
-├── data/
-│   └── raw/
-├── outputs/
-├── src/
-│   ├── __init__.py
-│   ├── data_loader.py
-│   ├── preprocessing.py
-│   ├── clustering.py
-│   └── evaluation.py
-├── main.py
-├── requirements.txt
-└── .gitignore
+```bash
+python logic/main.py --clusters 4 --sample-size 5000 --linkage ward
 ```
 
-## Research notes
+Argumen:
+- `--clusters`: jumlah cluster (default 4).
+- `--sample-size`: jumlah pelanggan untuk eksperimen (default 5.000); gunakan 0 untuk seluruh pelanggan.
+- `--linkage`: metode linkage Hierarchical, yaitu `ward`, `complete`, `average`, atau `single`.
+- `--random-state`: seed sampling (default 42).
 
-This is the baseline implementation, not a final research conclusion. Before using results in a thesis, document the dataset version, missing-value handling, outlier strategy, feature transformation, cluster-count rationale, and linkage choice. Consider testing multiple values of k and multiple hierarchical linkage methods as additional experiments. Interpret each cluster using the original (unscaled) RFM values rather than PCA coordinates alone.
+## Output
+
+Program menyimpan hasil di `logic/outputs/`:
+- `rfm_customers.csv`: fitur RFM setiap pelanggan.
+- `customer_segments.csv`: label cluster dari kedua algoritma.
+- `metrics.csv`: Silhouette Score, Davies-Bouldin Index, Calinski-Harabasz Score, dan runtime.
+- `kmeans_clusters.png` dan `hierarchical_clusters.png`: visualisasi PCA dua dimensi.
+
+Hierarchical Clustering dapat membutuhkan memori dan waktu yang besar. Karena itu, pipeline menggunakan sampel pelanggan yang sama dan dapat direproduksi untuk kedua algoritma. Interpretasi cluster harus menggunakan nilai RFM asli, bukan hanya posisi pada plot PCA.
+
+## Catatan penelitian
+
+Implementasi ini masih merupakan baseline. Keputusan jumlah cluster, penanganan outlier, transformasi fitur, dan parameter eksperimen perlu dijelaskan serta divalidasi dalam penelitian.
